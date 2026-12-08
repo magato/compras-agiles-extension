@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Compras Ágiles · Tablero de Mercado Público",
+  "version": "0.1.0",
+  "description": "Lee tu tablero de procesos en el escritorio de proveedor de Mercado Público y lo lleva a tu plataforma Compras Ágiles. Solo lectura: no hace clic ni envía nada en Mercado Público.",
+  "permissions": ["storage"],
+  "action": { "default_title": "Compras Ágiles", "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://proveedor.mercadopublico.cl/*"],
+      "js": ["mp-hook.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://proveedor.mercadopublico.cl/*"],
+      "js": ["comun.js", "mp-tablero.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://magato.github.io/compras-agiles/*"],
+      "js": ["plataforma.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
